@@ -36,6 +36,19 @@ public class StartupReportRunner implements ApplicationRunner {
         // checking env get active profile
         String profile = environment.getActiveProfiles().length > 0 ?
                 environment.getActiveProfiles()[0] : "default";
+
+        System.out.println(messageSource.getMessage(
+                "welcome.message",
+                null,
+                Locale.ENGLISH));
+
+        System.out.println(messageSource.getMessage(
+                "welcome.message",
+                null,
+                Locale.of("id")
+        ));
+
+
         System.out.println("""
 ===================================
 Environment : %s
@@ -79,11 +92,7 @@ Database Password : ********
                         maskPassword(database.password())
                 ));
 
-        System.out.println(messageSource.getMessage(
-                        "welcome.message",
-                        null,
-                        Locale.ENGLISH));
-
+        // if we call report template, we should use try and catch
         try {
             System.out.println(reportTemplateService.getReportTemplate());
         } catch (Exception e) {
