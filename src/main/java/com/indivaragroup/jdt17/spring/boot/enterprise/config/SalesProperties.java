@@ -11,6 +11,6 @@ public record SalesProperties(
 
         @Min(50)
         @Max(500)
-        Integer maxOutletRoute
+        Integer maxOutletPerRoute
 ) {
 }
